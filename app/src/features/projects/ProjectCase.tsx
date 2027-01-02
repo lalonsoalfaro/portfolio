@@ -13,7 +13,7 @@ function subscribe(listener: () => void) {
 }
 
 function Details({ project }: { project: Project }) {
-  const label = <>Ver código <ArrowUpRight size={18} aria-hidden /></>
+  const label = <>Ver código <ArrowUpRight size={18} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></>
   return <div className="min-w-0">
     <h3 className="text-heading lg:text-heading-lg">{project.title}</h3>
     <p className="mt-4 max-w-2xl text-body text-muted-foreground">{project.description}</p>
@@ -32,7 +32,7 @@ function Screenshot({ shot, index }: { shot: Shot; index: number }) {
     <img src={shot.src} alt={shot.caption} width={1920} height={1440} loading="lazy" decoding="async"
       className="aspect-[4/3] w-full rounded-2xl object-contain" />
     <figcaption className="mt-3 flex items-baseline gap-3 text-sm text-muted-foreground">
-      <span className="shrink-0 font-medium text-foreground tabular-nums">0{index + 1} / 05</span>
+      <span className="shrink-0 font-mono text-xs font-medium text-foreground tabular-nums">0{index + 1} / 05</span>
       {shot.caption}
     </figcaption>
   </figure>

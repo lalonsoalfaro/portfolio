@@ -12,8 +12,16 @@ export function Brand() {
 export function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const [scrolled, setScrolled] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const header = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -45,7 +53,7 @@ export function Navbar() {
     }
   }, [open])
 
-  return <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-foreground/10 bg-background/80 text-foreground backdrop-blur-xl motion-reduce:sticky"
+  return <header ref={header} className={`fixed inset-x-0 top-0 z-50 border-b text-foreground transition-all duration-300 motion-reduce:sticky ${scrolled ? 'border-foreground/12 bg-background/85 backdrop-blur-md shadow-[0_1px_12px_rgb(0_0_0/0.04)]' : 'border-transparent bg-background/60 backdrop-blur-sm'}`}
     onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
     }}>
@@ -66,7 +74,7 @@ export function Navbar() {
       <ul id="links" className={(open ? 'flex' : 'hidden') + ' absolute inset-x-0 top-full mt-2 max-h-[calc(100dvh-6rem)] flex-col gap-1 overflow-y-auto rounded-media border bg-background/98 p-2 md:static md:mt-0 md:flex md:max-h-none md:flex-row md:overflow-visible md:border-0 md:bg-transparent md:p-0 lg:gap-2'}>
         {navLinks.map(({ name, href, icon: Icon }) => <li key={href}>
           <a href={href} aria-current={active === href ? 'location' : undefined}
-            className="flex items-center gap-2 rounded-control px-3 py-3 text-sm font-medium whitespace-nowrap hover:bg-foreground/5 aria-[current=location]:bg-foreground aria-[current=location]:text-background aria-[current=location]:hover:bg-foreground motion-safe:transition-colors lg:px-4">
+            className="flex items-center gap-2 rounded-control px-3 py-3 text-sm font-medium whitespace-nowrap transition-all duration-200 hover:bg-foreground/5 aria-[current=location]:bg-foreground aria-[current=location]:text-background aria-[current=location]:shadow-xs aria-[current=location]:hover:bg-foreground lg:px-4">
             <Icon size={17} strokeWidth={1.8} aria-hidden />
             {name}
           </a>

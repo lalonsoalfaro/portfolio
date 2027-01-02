@@ -8,8 +8,8 @@
   * { @apply border-border; }
   body { @apply bg-background font-sans text-body text-foreground; }
   ::selection { background: var(--foreground); color: var(--background); }
-  h1 { @apply font-medium tracking-display; }
-  h2, h3 { @apply font-medium tracking-heading; }
+  h1 { @apply font-semibold tracking-tight; }
+  h2, h3 { @apply font-semibold tracking-tight; }
   code, pre { @apply font-mono text-sm; }
   :focus-visible {
     outline: 2px solid var(--ring);
@@ -29,6 +29,10 @@
   .wrap {
     width: min(var(--page-width), 100% - clamp(32px, 10vw, 128px));
     margin-inline: auto;
+  }
+  .bg-dot-grid {
+    background-image: radial-gradient(color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
   .prose-copy { @apply max-w-2xl text-body text-muted-foreground md:text-subheading; }
   .text-center .prose-copy { margin-inline: auto; }

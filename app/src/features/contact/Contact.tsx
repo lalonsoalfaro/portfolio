@@ -26,7 +26,7 @@ export function Contact() {
     }
   }
 
-  return <section id="contact" className="bg-surface py-section">
+  return <section id="contact" className="bg-surface bg-dot-grid py-section">
     <div className="wrap text-center">
       <SectionHeading number="04" title={contact.title} description={contact.description} />
       <form action={contact.endpoint} method="post" onSubmit={submit}

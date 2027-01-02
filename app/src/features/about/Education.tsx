@@ -9,8 +9,8 @@ export function Education() {
     <h3 className="mt-8 text-heading-sm">Certificaciones</h3>
     <p className="my-3 text-muted-foreground">{certificationsData[0].institution}</p>
     {certificationsData.map(cert => <a key={cert.file} href={cert.file} target="_blank" rel="noopener noreferrer"
-      className="flex items-center justify-between gap-2 border-t py-3 hover:underline">
-      {cert.title}<ArrowUpRight aria-hidden className="shrink-0 text-primary" size={18} />
+      className="group flex items-center justify-between gap-2 border-t py-3 transition-colors duration-200 hover:border-foreground/30 hover:underline">
+      {cert.title}<ArrowUpRight aria-hidden className="shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" size={18} />
     </a>)}
   </div>
 }
