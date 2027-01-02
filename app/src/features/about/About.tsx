@@ -6,7 +6,7 @@ import { Education } from './Education'
 
 export function About() {
   return <section id="about" className="wrap grid items-center gap-10 py-section md:grid-cols-2 lg:gap-16">
-    <figure className="rounded-media bg-cream p-frame">
+    <figure className="rounded-media p-frame">
       <img src={profile.portrait} width={822} height={1027} alt={profile.name}
         className="w-full rounded-media" loading="lazy" />
     </figure>

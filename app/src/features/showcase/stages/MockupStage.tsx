@@ -11,7 +11,7 @@ export const MockupStage = memo(function MockupStage({ visual }: { visual: Mocku
       <ShowcaseMedia media={visual.content} />
     </div>
     <div className="relative -mt-4 ml-auto flex max-w-72 gap-3 rounded-control bg-background p-4 shadow-md">
-      <ShieldCheck className="shrink-0 text-primary" aria-hidden />
+      <ShieldCheck className="shrink-0 text-[#6c63ff]" aria-hidden />
       <div><strong className="font-medium">{visual.notification.title}</strong>
         <p className="text-muted-foreground">{visual.notification.body}</p>
       </div>
@@ -39,7 +39,7 @@ export const AnimatedMockup = memo(function AnimatedMockup({ visual, progress }:
     </div>
     <motion.div className="relative z-40 -mt-3 ml-auto flex max-w-72 gap-3 rounded-control bg-background p-4 shadow-md"
       style={{ opacity: notify, scale: zoom, y }}>
-      <ShieldCheck className="shrink-0 text-primary" />
+      <ShieldCheck className="shrink-0 text-[#6c63ff]" />
       <div><strong className="font-medium">{visual.notification.title}</strong>
         <p className="text-muted-foreground">{visual.notification.body}</p>
       </div>

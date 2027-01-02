@@ -18,7 +18,7 @@ export function StackedShowcase({ items }: { items: ShowcaseItems }) {
   return <ol className="wrap grid gap-section py-section">
     {items.map(item => <li key={item.id} id={item.id} className="mx-auto grid w-full min-w-0 max-w-2xl gap-8">
       <StepCopy item={item} stacked />
-      <div className="grid min-w-0 items-center rounded-media bg-cream p-frame">
+      <div className="grid min-w-0 items-center rounded-media p-frame">
         <Scene visual={item.visual} />
       </div>
     </li>)}

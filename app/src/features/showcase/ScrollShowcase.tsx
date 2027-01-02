@@ -17,7 +17,7 @@ export function ScrollShowcase({ items, intro }: { items: ShowcaseItems; intro: 
   const reduce = useReducedMotion()
   const Layout = wide && !reduce ? DesktopShowcase : StackedShowcase
   return <section id="process">
-    <div className="bg-cream py-section">
+    <div className="bg-surface py-section">
       <div className="wrap"><SectionHeading {...intro} /></div>
     </div>
     <MotionConfig reducedMotion="user"><Layout items={items} /></MotionConfig>

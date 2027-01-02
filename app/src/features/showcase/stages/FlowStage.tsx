@@ -8,7 +8,7 @@ export const FlowStage = memo(function FlowStage({ visual }: { visual: FlowItem[
   return <ol className="mx-auto w-full max-w-xs text-center">
     {visual.nodes.map((node, i) => <li key={node.id}>
       {i > 0 && <ArrowDown className="mx-auto my-1 text-primary" aria-hidden />}
-      <div className="rounded-control bg-background p-3 font-medium">
+      <div className="rounded-control bg-frame p-3 font-medium">
         {node.label}
         {node.detail && <span className="block text-sm font-normal text-muted-foreground">{node.detail}</span>}
       </div>
@@ -31,7 +31,7 @@ function Node({ progress, index, count, node }: Cue & { node: FlowItem['visual']
   const y = useTransform(progress, range, flow.y, { ease: E_OUT })
   return <li>
     {index > 0 && <Connector progress={progress} index={index - 1} count={count} />}
-    <motion.div className="rounded-control bg-background p-3 font-medium" style={{ opacity, y }}>
+    <motion.div className="rounded-control bg-frame p-3 font-medium" style={{ opacity, y }}>
       {node.label}
       {node.detail && <span className="block text-sm font-normal text-muted-foreground">{node.detail}</span>}
     </motion.div>

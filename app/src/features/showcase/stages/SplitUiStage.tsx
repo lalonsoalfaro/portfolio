@@ -1,4 +1,3 @@
-import { previewFor } from '../showcase.data'
 import { motion, useTransform } from 'motion/react'
 import { split, E_IO, E_OUT, lin, hide, show, type StageProps } from '../choreography'
 import { memo } from 'react'
@@ -28,8 +27,8 @@ export const AnimatedSplit = memo(function AnimatedSplit({ visual, progress }: S
   return <motion.div className="absolute inset-0 z-20 grid content-center gap-4 p-frame"
     style={{ opacity, clipPath, x, scale }}>
     <div className="grid grid-cols-2 items-center gap-2 rounded-control bg-background p-2">
-      <ShowcaseMedia media={previewFor(visual.left)} />
-      <ShowcaseMedia media={previewFor(visual.right)} />
+      <ShowcaseMedia media={visual.left} />
+      <ShowcaseMedia media={visual.right} />
     </div>
     <motion.div className="relative z-[25] flex justify-center gap-2 text-center text-sm"
       style={{ opacity: controls, y }}>

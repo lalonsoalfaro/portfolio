@@ -6,7 +6,7 @@ const styles = cva('inline-flex items-center justify-center gap-2 rounded-contro
   variants: {
     variant: {
       primary: 'border-transparent bg-primary text-primary-foreground hover:bg-primary-hover',
-      ghost: 'border-foreground bg-transparent text-foreground hover:bg-mint',
+      ghost: 'border-foreground bg-transparent text-foreground hover:bg-highlight',
     },
   },
   defaultVariants: { variant: 'primary' },

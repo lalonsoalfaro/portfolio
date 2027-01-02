@@ -17,11 +17,6 @@ export const educationData = [
 
 export const certificationsData = [
   {
-    title: "Fundamentos de Ciencia de Datos con Python",
-    institution: "Cisco Networking Academy",
-    file: "/certificados/data-science-python.pdf",
-  },
-  {
     title: "Introducción a la Ciencia de Datos",
     institution: "Cisco Networking Academy",
     file: "/certificados/intro-data-science.pdf",
@@ -33,4 +28,4 @@ export const certificationsData = [
   },
 ];
 
-export const biography = 'Estudio Ingeniería del Software en la Universidad Técnica Nacional de Costa Rica. Desarrollo aplicaciones web y de escritorio con React, C#, .NET y SQL Server. Me interesa organizar el código para que sea fácil de entender y mantener.'
+export const biography = 'Curso el tercer año de Ingeniería del Software en la Universidad Técnica Nacional (UTN) de Costa Rica. Me motivan los problemas complejos porque me permiten medir mi propio crecimiento y comprender el porqué detrás de cada línea de código. Disfruto tanto estructurar proyectos y sprints como aterrizar esas ideas en sistemas limpios, bien organizados y armónicos en el diseño. Soy responsable, organizo bien mi tiempo, sé trabajar en equipo y bajo presión, y cuento con buen manejo del inglés, un idioma que disfruto mucho. Hoy busco mi primera oportunidad laboral en QA para aportar una mirada crítica de calidad respaldada por bases de desarrollo y cultura DevOps, sumando experiencia real para seguir creciendo con fundamentos firmes.'

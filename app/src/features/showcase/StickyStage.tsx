@@ -11,7 +11,7 @@ export const StickyStage = memo(function StickyStage({ items, progress, near }: 
 }) {
   return <div aria-hidden="true" className="min-w-0">
     <div className="sticky top-0 flex h-[100svh] items-center">
-      <div className="relative isolate h-[min(640px,80svh)] w-full overflow-hidden rounded-media bg-cream">
+      <div className="relative isolate h-[min(640px,80svh)] w-full overflow-hidden rounded-media">
         <AnimatedCards visual={items[0].visual} progress={progress} near={near} />
         <AnimatedSplit visual={items[1].visual} progress={progress} />
         <AnimatedMockup visual={items[2].visual} progress={progress} />

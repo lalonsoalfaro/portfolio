@@ -1,34 +1,66 @@
-import ruta from '@/assets/projects/ruta-estelar/portada.webp'
-import urban from '@/assets/projects/urban-system/inicio.webp'
-import match from '@/assets/projects/match-pet/catalogo.webp'
+import { BookOpen, Boxes, Database, KeyRound, Waypoints } from 'lucide-react'
+import home from '@/assets/projects/datacenter/Home Macbook Air 13.png'
+import mobile from '@/assets/projects/datacenter/Home iPhone 18 Pro.png'
+import login from '@/assets/projects/datacenter/Login Safari Laptop.png'
+import orders from '@/assets/projects/datacenter/Ordenes Safari Laptop.png'
+import dashboard from '@/assets/projects/datacenter/Dashboard Safari Laptop.png'
+import campus from '@/assets/projects/reservas-utn/Login Macbook Air 13.png'
+import phone from '@/assets/projects/reservas-utn/Home iPhone 18 Pro.png'
+import labs from '@/assets/projects/reservas-utn/Laboratorios Safari Laptop.png'
+import bookings from '@/assets/projects/reservas-utn/Reservas Safari Laptop.png'
+import chatbot from '@/assets/projects/reservas-utn/Chatbot Safari Laptop.png'
 import type { Project } from './projects.types'
 
-export const rutaEstelar = {
-  id: 'ruta-estelar',
-  title: 'Ruta Estelar',
-  description: 'Sistema de reservas para un observatorio astronómico. La interfaz se comunica con una API REST y utiliza JWT para gestionar el acceso según el rol del usuario.',
-  technologies: ['React', 'JavaScript', 'Tailwind CSS', 'JWT', 'REST API'],
-  media: { type: 'image', src: ruta, width: 1138, height: 633, alt: 'Portada de Ruta Estelar con un telescopio y la opción de reservar una visita.' },
-  repository: 'https://github.com/lalonsoalfaro/RutaEstelar',
-} satisfies Project
+export const technologies = {
+  'C#': 'csharp-plain',
+  '.NET Core 10': 'dotnetcore-plain',
+  'EF Core 10': Database,
+  'SQL Server': 'microsoftsqlserver-plain',
+  React: 'react-original',
+  'OpenID Connect / Google OAuth': KeyRound,
+  Mapster: Waypoints,
+  Scalar: BookOpen,
+  Java: 'java-plain',
+  'Spring Boot': 'spring-original',
+  JavaScript: 'javascript-plain',
+  Docker: 'docker-plain',
+  Testcontainers: Boxes,
+  Playwright: 'playwright-plain',
+  Vitest: 'vitest-plain',
+  'Azure DevOps': 'azuredevops-plain',
+  TypeScript: 'typescript-plain',
+  'Tailwind CSS': 'tailwindcss-original',
+}
 
-export const urbanSystem = {
-  id: 'urban-system',
-  title: 'UrbanSystem',
-  description: 'Aplicación de escritorio para administrar condominios. Separa la interfaz, las reglas de negocio y el acceso a SQL Server mediante ADO.NET y procedimientos almacenados.',
-  technologies: ['C#', '.NET', 'SQL Server', 'ADO.NET', 'T-SQL'],
-  media: { type: 'image', src: urban, width: 1200, height: 679, alt: 'Menú de UrbanSystem con accesos a propiedades, reservas, visitas y reportes.' },
-  repository: 'https://git.isw.utn.ac.cr/lalonsoalfaro/isw-524_urban_system',
-} satisfies Project
+const frontend = ['React', 'JavaScript', 'Tailwind CSS'] as const
 
-export const matchPet = {
-  id: 'match-pet',
-  title: 'MatchPet',
-  description: 'Sitio web para un refugio de perros y gatos. JavaScript actualiza la interfaz mediante el DOM y conserva datos en el navegador con localStorage.',
-  technologies: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
-  media: { type: 'image', src: match, width: 1125, height: 935, alt: 'Catálogo de MatchPet con filtros por especie, ubicación y tamaño.' },
-  demo: 'https://lalonsoalfaro.github.io/MatchPet/',
-} satisfies Project
-
-export const projects = [rutaEstelar, urbanSystem, matchPet]
-
+export const projects: Project[] = [
+  {
+    id: 'datacenter',
+    title: 'DataCenter',
+    description: 'ERP y sistema de gestión de mantenimiento (CMMS) para servidores, switches, firewalls, UPS y repuestos. Permite seguir los estados y costos de órdenes preventivas, correctivas, de emergencia y de actualización. El panel ejecutivo reúne alertas de mantenimiento por horas de uso y de stock mínimo. Admite acceso local y con Google OAuth mediante OpenID Connect.',
+    repository: null, // TODO: añadir la URL del repositorio Git de DataCenter.
+    stack: ['C#', '.NET Core 10', 'EF Core 10', 'SQL Server', ...frontend, 'OpenID Connect / Google OAuth', 'Mapster', 'Scalar'],
+    shots: [
+      { src: home, caption: 'Página principal en escritorio' },
+      { src: mobile, caption: 'Inicio en móvil' },
+      { src: login, caption: 'Acceso local y con Google' },
+      { src: orders, caption: 'Órdenes de mantenimiento' },
+      { src: dashboard, caption: 'Panel ejecutivo, alertas y stock bajo' },
+    ],
+  },
+  {
+    id: 'reservas-utn',
+    title: 'Reservas UTN',
+    description: 'Plataforma de reservas de laboratorios de la UTN en tiempo real. Permite consultar la disponibilidad por edificio y franja horaria, habilitar laboratorios o marcarlos fuera de servicio y gestionar o cancelar reservas sin solapar horarios. Un asistente virtual con recuperación aumentada (RAG) responde preguntas a partir del reglamento de reservas de la UTN.',
+    repository: 'https://dev.azure.com/UTN-Laboratorios-ISW622/Sistema-Reservas-Laboratorios/_git/sistema-laboratorios',
+    stack: ['Java', 'Spring Boot', 'SQL Server', ...frontend, 'Docker', 'Testcontainers', 'Playwright', 'Vitest', 'Azure DevOps'],
+    shots: [
+      { src: campus, caption: 'Acceso institucional en escritorio' },
+      { src: phone, caption: 'Inicio en móvil' },
+      { src: labs, caption: 'Catálogo y disponibilidad de laboratorios' },
+      { src: bookings, caption: 'Administración de reservas' },
+      { src: chatbot, caption: 'Asistente virtual y reglamento de reservas' },
+    ],
+  },
+]

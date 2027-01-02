@@ -1,7 +1,12 @@
+import type { technologies } from './projects.data'
+
+export type Technology = keyof typeof technologies
+export type Shot = { src: string; caption: string }
 export type Project = {
   id: string
   title: string
   description: string
-  technologies: [string, string?, string?, string?, string?]
-  media: { type: 'image'; src: string; alt: string; width: number; height: number }
-} & ({ repository: string; demo?: string } | { demo: string; repository?: string })
+  repository: string | null
+  stack: Technology[]
+  shots: [Shot, Shot, Shot, Shot, Shot]
+}

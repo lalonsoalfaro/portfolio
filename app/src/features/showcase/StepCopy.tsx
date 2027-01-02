@@ -1,5 +1,4 @@
 import { memo } from 'react'
-import { Action } from '@/components/ui/button'
 import type { ShowcaseItems } from './showcase.types'
 
 function visualDescription(visual: ShowcaseItems[number]['visual']) {
@@ -17,9 +16,5 @@ export const StepCopy = memo(function StepCopy({ item, stacked }: { item: Showca
     <h3 className="mt-3 text-heading text-balance lg:text-heading-lg">{item.title}</h3>
     <p className="prose-copy mt-4">{item.description}</p>
     {!stacked && <p className="sr-only">{visualDescription(item.visual)}</p>}
-    <div className="actions mt-6">
-      <Action href={item.primaryCta.href}>{item.primaryCta.label}</Action>
-      <Action variant="ghost" href={item.secondaryCta.href}>{item.secondaryCta.label}</Action>
-    </div>
   </div>
 })

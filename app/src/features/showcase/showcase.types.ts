@@ -2,15 +2,11 @@ export type Media =
   | { type: "image"; src: string; alt: string; width: number; height: number }
   | { type: "video"; mp4: string; webm?: string; poster: string; alt: string };
 
-export type Cta = { label: string; href: string };
-
 type BaseItem = {
   id: string;
   number: "01" | "02" | "03" | "04";
   title: string;
   description: string;
-  primaryCta: Cta;
-  secondaryCta: Cta;
   stack?: string[];
 };
 
